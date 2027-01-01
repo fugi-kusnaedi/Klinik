@@ -12,7 +12,25 @@ function createPrismaClient() {
     throw new Error("DATABASE_URL belum diatur di file .env");
   }
 
-  const adapter = new PrismaMariaDb(databaseUrl);
+  const needsSsl =
+    databaseUrl.includes("tidbcloud.com") ||
+    databaseUrl.includes("ssl=true") ||
+    databaseUrl.includes("sslmode=require") ||
+    databaseUrl.includes("sslaccept=strict");
+
+  const adapter = needsSsl
+    ? (() => {
+        const parsed = new URL(databaseUrl);
+        return new PrismaMariaDb({
+          host: parsed.hostname,
+          port: Number(parsed.port) || 4000,
+          user: decodeURIComponent(parsed.username),
+          password: decodeURIComponent(parsed.password),
+          database: parsed.pathname.replace(/^\//, ""),
+          ssl: { rejectUnauthorized: true },
+        });
+      })()
+    : new PrismaMariaDb(databaseUrl);
 
   return new PrismaClient({
     adapter,

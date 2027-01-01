@@ -3,8 +3,15 @@ import bcrypt from "bcryptjs";
 import { prisma } from "../src/lib/prisma";
 
 async function main() {
-  const adminPassword = await bcrypt.hash("admin12345", 10);
-  const patientPassword = await bcrypt.hash("pasien12345", 10);
+  const rawAdminPassword = process.env.SEED_ADMIN_PASSWORD;
+  const rawPatientPassword = process.env.SEED_PATIENT_PASSWORD;
+
+  if (!rawAdminPassword || !rawPatientPassword) {
+    throw new Error("SEED_ADMIN_PASSWORD dan SEED_PATIENT_PASSWORD wajib diatur di environment.");
+  }
+
+  const adminPassword = await bcrypt.hash(rawAdminPassword, 10);
+  const patientPassword = await bcrypt.hash(rawPatientPassword, 10);
 
   await prisma.user.upsert({
     where: { email: "admin@klinik.test" },
@@ -113,8 +120,8 @@ async function main() {
   }
 
   console.log("Seed selesai.");
-  console.log("Admin  : admin@klinik.test / admin12345");
-  console.log("Pasien : pasien@klinik.test / pasien12345");
+  console.log("Admin  : admin@klinik.test (password dari SEED_ADMIN_PASSWORD)");
+  console.log("Pasien : pasien@klinik.test (password dari SEED_PATIENT_PASSWORD)");
 }
 
 main()

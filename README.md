@@ -36,12 +36,15 @@ Buka http://localhost:3000.
 Di Termux, gunakan `npm run dev:termux` (menjalankan `next dev --webpack`) agar
 kompilasi stabil. Di laptop/Windows cukup memakai `npm run dev` seperti biasa.
 
-## Akun Demo
+## Akun Awal (Seeder)
 
-| Peran | Email | Password |
-| --- | --- | --- |
-| Admin Klinik | `admin@klinik.test` | `admin12345` |
-| Pasien | `pasien@klinik.test` | `pasien12345` |
+Password akun seeder diatur melalui environment variable `SEED_ADMIN_PASSWORD` dan
+`SEED_PATIENT_PASSWORD` sebelum menjalankan `npx prisma db seed`.
+
+| Peran | Email |
+| --- | --- |
+| Admin Klinik | `admin@klinik.test` |
+| Pasien | `pasien@klinik.test` |
 
 ## Struktur Folder
 

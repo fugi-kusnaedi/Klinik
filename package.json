@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:termux": "next dev --webpack",
-    "build": "next build",
+    "build": "prisma generate && next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "prisma generate",

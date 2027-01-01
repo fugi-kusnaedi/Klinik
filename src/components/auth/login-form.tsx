@@ -99,22 +99,6 @@ export function LoginForm() {
           Daftar sebagai pasien
         </Link>
       </p>
-
-      {process.env.NODE_ENV !== "production" ? (
-        <div className="border-2 border-foreground bg-card p-4 text-base">
-          <p className="font-bold">Akun demo</p>
-          <dl className="mt-2 space-y-1">
-            <div className="flex flex-wrap gap-x-2">
-              <dt className="font-bold">Admin:</dt>
-              <dd className="font-mono">admin@klinik.test / admin12345</dd>
-            </div>
-            <div className="flex flex-wrap gap-x-2">
-              <dt className="font-bold">Pasien:</dt>
-              <dd className="font-mono">pasien@klinik.test / pasien12345</dd>
-            </div>
-          </dl>
-        </div>
-      ) : null}
     </div>
   );
 }
