@@ -4,7 +4,6 @@ import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { getDayLabel } from "@/lib/schedule";
 import {
@@ -14,18 +13,7 @@ import {
   type AdminFormState,
 } from "@/lib/validations/admin";
 import { getFieldErrors } from "@/lib/validations/utils";
-
-async function requireAdmin() {
-  const session = await auth();
-
-  if (!session?.user) {
-    redirect("/login");
-  }
-
-  if (session.user.role !== "ADMIN") {
-    redirect("/janji-temu");
-  }
-}
+import { requireAdmin } from "@/server/auth-guard";
 
 function parseId(value: FormDataEntryValue | null) {
   const id = Number(String(value ?? ""));
@@ -37,6 +25,8 @@ function revalidateAdmin() {
   revalidatePath("/admin/poli");
   revalidatePath("/admin/dokter");
   revalidatePath("/admin/jadwal");
+  revalidatePath("/admin/janji-temu");
+  revalidatePath("/janji-temu");
 }
 
 function isPrismaError(error: unknown, code: string) {
@@ -441,11 +431,26 @@ export async function updateScheduleAction(
   try {
     const current = await prisma.doctorSchedule.findUnique({
       where: { id },
-      select: { id: true },
+      select: {
+        id: true,
+        doctorId: true,
+        dayOfWeek: true,
+        _count: { select: { appointments: true } },
+      },
     });
 
     if (!current) {
       return { error: "Data jadwal tidak ditemukan." };
+    }
+
+    if (
+      current._count.appointments > 0 &&
+      (doctorId !== current.doctorId || dayOfWeek !== current.dayOfWeek)
+    ) {
+      return {
+        error:
+          "Jadwal ini sudah memiliki janji temu. Hari dan dokter tidak dapat diubah; hanya jam dan kuota yang dapat disesuaikan.",
+      };
     }
 
     const doctor = await prisma.doctor.findUnique({

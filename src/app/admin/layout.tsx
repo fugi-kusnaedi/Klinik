@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     <div className="flex min-h-screen flex-col">
       <AppHeader
         userName={session.user.name ?? "Admin"}
-        roleLabel="Admin Klinik"
+        roleLabel="Admin"
         homeHref="/admin"
       />
       <AdminNav />

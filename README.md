@@ -56,6 +56,18 @@ src/
   lib/                 Koneksi database, validasi, dan helper
 ```
 
+## Fitur Tahap 4: Janji Temu
+
+- **Pasien** (`/janji-temu`): memilih tanggal kunjungan, melihat jadwal praktik
+  bergaya papan keberangkatan (jam, dokter, poli, sisa kuota), lalu membuat
+  janji temu lewat halaman konfirmasi (`/janji-temu/daftar/[scheduleId]`).
+- Janji temu tampil sebagai karcis antrean dengan nomor antrean besar dan garis
+  sobek putus-putus. Pasien hanya melihat dan membatalkan janji miliknya.
+- **Admin** (`/admin/janji-temu`): melihat seluruh janji temu, mengubah status
+  (`TERDAFTAR`, `SELESAI_DIPERIKSA`, `BATAL`), dan mengisi catatan pemeriksaan.
+- Dialog konfirmasi pembatalan menjelaskan bahwa kuota kembali tersedia, tetapi
+  nomor antrean lama tidak dipakai ulang.
+
 ## Aturan Bisnis Utama
 
 - Nama poli unik dan setiap dokter wajib terdaftar pada satu poli.
@@ -64,10 +76,20 @@ src/
 - Poli yang masih digunakan dokter, dokter yang masih memiliki jadwal atau janji
   temu, dan jadwal yang masih memiliki janji temu tidak dapat dihapus.
 - Tanggal janji temu tidak boleh lewat dan harus sesuai hari praktik dokter.
+  Perhitungan tanggal dan jam mengikuti zona waktu `Asia/Jakarta` (WIB).
+- Jadwal hari ini yang jam selesainya sudah lewat tidak dapat dipesan.
 - Kuota dihitung dari janji berstatus `TERDAFTAR` dan `SELESAI_DIPERIKSA`.
 - Janji `BATAL` tidak mengurangi kuota, tetapi nomor urutnya tidak dipakai ulang.
-- Nomor urut dibuat per dokter per tanggal di dalam transaksi dengan row lock.
+- Nomor urut dibuat per dokter per tanggal di dalam satu transaksi database
+  dengan row lock pada data dokter (`SELECT ... FOR UPDATE`), sehingga pemesanan
+  serentak pada kuota tersisa satu hanya meloloskan satu janji.
 - Pasien tidak boleh memiliki dua janji aktif pada jadwal dan tanggal yang sama.
+- Pasien hanya dapat membatalkan janji miliknya yang berstatus `TERDAFTAR`;
+  janji `SELESAI_DIPERIKSA` tidak dapat dibatalkan pasien.
+- Admin dapat mengaktifkan kembali janji `BATAL`, tetapi tetap diperiksa kuota
+  dan duplikasi janji aktif pasien pada jadwal dan tanggal tersebut.
+- Jadwal yang sudah memiliki janji temu (termasuk berstatus `BATAL`) tidak boleh
+  diubah hari praktik atau dokternya; jam dan kuota masih dapat disesuaikan.
 - Data yang sudah dipakai janji temu tidak dapat dihapus (foreign key `RESTRICT`).
 
 ## Panduan Deployment

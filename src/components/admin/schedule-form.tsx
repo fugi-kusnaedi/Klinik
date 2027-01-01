@@ -2,7 +2,7 @@
 
 import { useActionState, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { LoaderCircle } from "lucide-react";
+import { Info, LoaderCircle } from "lucide-react";
 
 import { FieldError } from "@/components/auth/field-error";
 import { FormAlert } from "@/components/auth/form-alert";
@@ -24,12 +24,14 @@ export function ScheduleForm({
   id,
   doctors,
   initialValues,
+  lockDoctorAndDay = false,
   submitLabel,
   cancelHref,
 }: {
   action: AdminAction;
   id?: number;
   doctors: { id: number; name: string; polyclinicName: string }[];
+  lockDoctorAndDay?: boolean;
   initialValues?: {
     doctorId: number;
     dayOfWeek: number;
@@ -77,14 +79,28 @@ export function ScheduleForm({
 
       {errorMessage ? <FormAlert>{errorMessage}</FormAlert> : null}
 
+      {lockDoctorAndDay ? (
+        <div className="flex gap-3 border-2 border-foreground bg-muted p-3 text-base">
+          <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+          <p>
+            Jadwal ini sudah memiliki janji temu. Hari dan dokter dikunci; jam dan kuota masih
+            dapat diubah.
+          </p>
+        </div>
+      ) : null}
+
       <div className="space-y-2">
         <Label htmlFor="schedule-doctor">Dokter</Label>
+        {lockDoctorAndDay && initialValues ? (
+          <input type="hidden" name="doctorId" value={initialValues.doctorId} />
+        ) : null}
         <Select
           id="schedule-doctor"
           name="doctorId"
           defaultValue={initialValues ? String(initialValues.doctorId) : ""}
           aria-invalid={errors.doctorId ? true : undefined}
           aria-describedby={errors.doctorId ? "schedule-doctor-error" : undefined}
+          disabled={lockDoctorAndDay}
           required
         >
           <option value="">Pilih dokter</option>
@@ -99,12 +115,16 @@ export function ScheduleForm({
 
       <div className="space-y-2">
         <Label htmlFor="schedule-day">Hari praktik</Label>
+        {lockDoctorAndDay && initialValues ? (
+          <input type="hidden" name="dayOfWeek" value={initialValues.dayOfWeek} />
+        ) : null}
         <Select
           id="schedule-day"
           name="dayOfWeek"
           defaultValue={initialValues ? String(initialValues.dayOfWeek) : ""}
           aria-invalid={errors.dayOfWeek ? true : undefined}
           aria-describedby={errors.dayOfWeek ? "schedule-day-error" : undefined}
+          disabled={lockDoctorAndDay}
           required
         >
           <option value="">Pilih hari</option>
@@ -176,7 +196,7 @@ export function ScheduleForm({
           {isPending ? (
             <>
               <LoaderCircle aria-hidden="true" className="animate-spin" />
-              Menyimpan...
+              Menyimpan…
             </>
           ) : (
             submitLabel

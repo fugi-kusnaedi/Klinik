@@ -10,6 +10,7 @@ const items = [
   { href: "/admin/poli", label: "Poli" },
   { href: "/admin/dokter", label: "Dokter" },
   { href: "/admin/jadwal", label: "Jadwal" },
+  { href: "/admin/janji-temu", label: "Janji Temu" },
 ];
 
 export function AdminNav() {

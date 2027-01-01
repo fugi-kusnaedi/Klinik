@@ -24,7 +24,10 @@ export default async function EditSchedulePage({
   const [schedule, doctors] = await Promise.all([
     prisma.doctorSchedule.findUnique({
       where: { id },
-      include: { doctor: { select: { name: true } } },
+      include: {
+        doctor: { select: { name: true } },
+        _count: { select: { appointments: true } },
+      },
     }),
     prisma.doctor.findMany({
       orderBy: { name: "asc" },
@@ -57,6 +60,7 @@ export default async function EditSchedulePage({
         action={updateScheduleAction}
         id={schedule.id}
         doctors={doctorOptions}
+        lockDoctorAndDay={schedule._count.appointments > 0}
         initialValues={{
           doctorId: schedule.doctorId,
           dayOfWeek: schedule.dayOfWeek,

@@ -98,3 +98,9 @@ hero tanpa fungsi, gradien dekoratif, dan panel penjelasan yang tidak diperlukan
   (penanda aktif kuning), tabel berheader hijau tua yang berubah menjadi daftar
   bertumpuk di HP, form bergaris tebal, dialog konfirmasi hapus, serta state
   loading/kosong/error yang informatif. Tanpa bayangan, gradien, atau data palsu.
+- Tahap 4: papan jadwal pasien bergaya papan keberangkatan (header hijau tua,
+  jam dan sisa kuota dalam IBM Plex Mono, sorotan kuning untuk kuota menipis),
+  karcis antrean bergaris sobek dengan nomor antrean besar, dialog pembatalan,
+  halaman kelola janji temu admin dengan form status/catatan, serta penguncian
+  hari/dokter pada jadwal yang sudah memiliki janji temu. Semua state loading,
+  kosong, error, dan tampilan HP tetap terbaca tanpa bayangan atau gradien.

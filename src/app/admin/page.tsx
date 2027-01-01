@@ -4,11 +4,13 @@ import { ChevronRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 
 export default async function AdminDashboardPage() {
-  const [polyclinicCount, doctorCount, scheduleCount] = await Promise.all([
-    prisma.polyclinic.count(),
-    prisma.doctor.count(),
-    prisma.doctorSchedule.count(),
-  ]);
+  const [polyclinicCount, doctorCount, scheduleCount, appointmentCount] =
+    await Promise.all([
+      prisma.polyclinic.count(),
+      prisma.doctor.count(),
+      prisma.doctorSchedule.count(),
+      prisma.appointment.count(),
+    ]);
 
   const rows = [
     {
@@ -28,6 +30,12 @@ export default async function AdminDashboardPage() {
       title: "Jadwal Praktik",
       description: "Kelola hari, jam praktik, dan kuota.",
       count: `${scheduleCount} jadwal`,
+    },
+    {
+      href: "/admin/janji-temu",
+      title: "Janji Temu",
+      description: "Perbarui status dan catatan pemeriksaan pasien.",
+      count: `${appointmentCount} janji`,
     },
   ];
 
