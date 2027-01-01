@@ -65,14 +65,6 @@ export async function updateAppointmentAction(
   redirect("/admin/janji-temu?pesan=diperbarui");
 }
 
-async function requireAdmin() {
-  const session = await auth();
-  if (!session?.user || session.user.role !== "ADMIN") {
-    throw new Error("Akses ditolak.");
-  }
-  return session;
-}
-
 export async function callAppointmentAction(appointmentId: number) {
   await requireAdmin();
 

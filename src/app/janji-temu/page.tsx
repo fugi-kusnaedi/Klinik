@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CalendarDays, Info } from "lucide-react";
 
 import { FormAlert } from "@/components/auth/form-alert";
@@ -8,7 +7,6 @@ import {
   type BoardDoctor,
   type ScheduleDateOption,
 } from "@/components/patient/schedule-board";
-import { Button } from "@/components/ui/button";
 import {
   dateFromPrismaDate,
   dateToPrismaDate,
