@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export { getFieldErrors } from "./utils";
+
 export type AuthFormState = {
   error?: string;
   fieldErrors?: Record<string, string[]>;
@@ -42,15 +44,3 @@ export const registerSchema = z
     path: ["confirmPassword"],
     message: "Konfirmasi password tidak sama.",
   });
-
-export function getFieldErrors(error: z.ZodError) {
-  const fieldErrors: Record<string, string[]> = {};
-
-  for (const issue of error.issues) {
-    const key = String(issue.path[0] ?? "form");
-    fieldErrors[key] ??= [];
-    fieldErrors[key].push(issue.message);
-  }
-
-  return fieldErrors;
-}

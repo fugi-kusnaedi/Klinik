@@ -93,4 +93,8 @@ hero tanpa fungsi, gradien dekoratif, dan panel penjelasan yang tidak diperlukan
 ## Changelog
 
 - Tahap 2: DESIGN.md dibuat dari revisi konsep pengguna; token, tipografi, aturan
-  bentuk, dan pola halaman ditetapkan; halaman login/register dibangun mengikuti aturan.
+  bentuk, dan pola halaman login/register dibangun mengikuti aturan.
+- Tahap 3: CRUD admin poli, dokter, dan jadwal memakai navigasi papan penunjuk
+  (penanda aktif kuning), tabel berheader hijau tua yang berubah menjadi daftar
+  bertumpuk di HP, form bergaris tebal, dialog konfirmasi hapus, serta state
+  loading/kosong/error yang informatif. Tanpa bayangan, gradien, atau data palsu.

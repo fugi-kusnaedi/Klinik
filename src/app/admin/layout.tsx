@@ -2,8 +2,8 @@ import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { auth } from "@/auth";
+import { AdminNav } from "@/components/admin/admin-nav";
 import { AppHeader } from "@/components/app-header";
-
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const session = await auth();
@@ -23,6 +23,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         roleLabel="Admin Klinik"
         homeHref="/admin"
       />
+      <AdminNav />
       <div className="flex-1">{children}</div>
     </div>
   );

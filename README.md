@@ -33,6 +33,9 @@ npm run dev
 
 Buka http://localhost:3000.
 
+Di Termux, gunakan `npm run dev:termux` (menjalankan `next dev --webpack`) agar
+kompilasi stabil. Di laptop/Windows cukup memakai `npm run dev` seperti biasa.
+
 ## Akun Demo
 
 | Peran | Email | Password |
@@ -55,6 +58,11 @@ src/
 
 ## Aturan Bisnis Utama
 
+- Nama poli unik dan setiap dokter wajib terdaftar pada satu poli.
+- Jam selesai jadwal harus setelah jam mulai, kuota minimal 1, dan jadwal satu
+  dokter tidak boleh bentrok pada hari yang sama.
+- Poli yang masih digunakan dokter, dokter yang masih memiliki jadwal atau janji
+  temu, dan jadwal yang masih memiliki janji temu tidak dapat dihapus.
 - Tanggal janji temu tidak boleh lewat dan harus sesuai hari praktik dokter.
 - Kuota dihitung dari janji berstatus `TERDAFTAR` dan `SELESAI_DIPERIKSA`.
 - Janji `BATAL` tidak mengurangi kuota, tetapi nomor urutnya tidak dipakai ulang.
