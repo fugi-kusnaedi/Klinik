@@ -84,6 +84,7 @@ model Appointment {
   queueNumber     Int
   status          AppointmentStatus @default(TERDAFTAR)
   diagnosis       String?           @db.Text
+  calledAt        DateTime?         @map("called_at")
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
   patient         User              @relation("PatientAppointments", fields: [patientId], references: [id], onDelete: Restrict)

@@ -143,7 +143,7 @@ export default async function BookingPage({
     unavailableMessage = "Jadwal praktik hari ini sudah selesai dan tidak dapat dipesan.";
   } else if (existing) {
     unavailableMessage =
-      "Anda sudah memiliki janji temu aktif pada jadwal dan tanggal tersebut. Lihat karcis Anda di halaman janji temu.";
+      "Anda sudah memiliki janji temu aktif pada jadwal dan tanggal tersebut. Lihat antrean Anda di halaman antrean saya.";
   } else if (remaining <= 0) {
     unavailableMessage = "Kuota jadwal ini sudah penuh untuk tanggal tersebut. Pilih tanggal atau jadwal lain.";
   }
@@ -217,7 +217,7 @@ export default async function BookingPage({
         {existing ? (
           <div className="mt-4">
             <Button asChild variant="outline">
-              <Link href="/janji-temu#janji-temu-saya">Lihat Karcis Saya</Link>
+              <Link href="/janji-temu/saya">Lihat Antrean Saya</Link>
             </Button>
           </div>
         ) : null}

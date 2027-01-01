@@ -1,5 +1,5 @@
 const notices: Record<string, string> = {
-  dibuat: "Janji temu berhasil dibuat. Simpan nomor antrean pada karcis Anda.",
+  dibuat: "Janji temu berhasil dibuat. Simpan nomor antrean Anda.",
   dibatalkan:
     "Janji temu berhasil dibatalkan. Kuota kembali tersedia dan nomor antrean lama tidak dipakai ulang.",
 };

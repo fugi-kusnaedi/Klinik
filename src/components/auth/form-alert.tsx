@@ -16,13 +16,13 @@ export function FormAlert({
       className={
         isError
           ? "flex items-start gap-3 border-2 border-destructive bg-[#fbeaea] px-4 py-3 text-base font-bold text-foreground"
-          : "flex items-start gap-3 border-2 border-primary bg-[#e7efe8] px-4 py-3 text-base font-bold text-foreground"
+          : "flex items-start gap-3 border-2 border-[#0F2747] bg-[#E5F0FA] px-4 py-3 text-base font-bold text-[#0F2747]"
       }
     >
       {isError ? (
         <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-destructive" />
       ) : (
-        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+        <CircleCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#0F2747]" />
       )}
       <div>{children}</div>
     </div>

@@ -18,6 +18,7 @@ function parseId(value: FormDataEntryValue | null) {
 
 function revalidateAppointments() {
   revalidatePath("/janji-temu");
+  revalidatePath("/janji-temu/saya");
   revalidatePath("/admin");
   revalidatePath("/admin/janji-temu");
   revalidatePath("/admin/jadwal");
@@ -49,7 +50,7 @@ export async function createAppointmentAction(
   }
 
   revalidateAppointments();
-  redirect(`/janji-temu?tanggal=${parsed.data.appointmentDate}&pesan=dibuat`);
+  redirect("/janji-temu/saya?pesan=dibuat");
 }
 
 export async function cancelAppointmentAction(
@@ -70,5 +71,5 @@ export async function cancelAppointmentAction(
   }
 
   revalidateAppointments();
-  redirect("/janji-temu?pesan=dibatalkan");
+  redirect("/janji-temu/saya?pesan=dibatalkan");
 }

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { ClinicLogo } from "@/components/clinic-logo";
+
 export function AuthShell({
   title,
   description,
@@ -12,9 +14,9 @@ export function AuthShell({
   return (
     <div className="min-h-screen bg-background text-foreground lg:grid lg:grid-cols-[minmax(320px,42%)_1fr]">
       <aside className="flex flex-col justify-between gap-6 bg-primary px-6 py-6 text-primary-foreground lg:min-h-screen lg:px-14 lg:py-12">
-        <p className="flex items-center gap-3 font-display text-2xl font-bold uppercase tracking-wide">
+        <p className="flex items-center gap-2.5 font-display text-2xl font-bold uppercase tracking-wide">
+          <ClinicLogo className="size-7 shrink-0" />
           Klinik
-          <span aria-hidden="true" className="inline-block size-3 bg-secondary" />
         </p>
         <div>
           <h1 className="font-display text-[2.75rem] font-bold uppercase leading-[0.9] tracking-tight sm:text-6xl lg:text-[clamp(4rem,6vw,7rem)]">

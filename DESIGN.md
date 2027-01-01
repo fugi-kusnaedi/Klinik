@@ -15,22 +15,27 @@ penjelasan berlebihan.
 
 | Token | Nilai | Peran |
 | --- | --- | --- |
-| `--background` | `#F3EFE4` | Latar krem kertas |
-| `--foreground` | `#141414` | Teks hitam tinta |
-| `--card` / `--surface` | `#FAF7EF` | Bidang isian dan permukaan sekunder |
-| `--primary` | `#14532D` | Hijau tua: blok identitas, tombol utama, fokus |
-| `--primary-foreground` | `#F3EFE4` | Teks di atas hijau tua |
-| `--secondary` / `--accent` | `#F2C230` | Kuning penunjuk: penanda penting dan sorotan |
-| `--secondary-foreground` | `#141414` | Teks di atas kuning |
-| `--muted` | `#E5DFD0` | Latar redup |
-| `--muted-foreground` | `#57534A` | Teks sekunder; tetap kontras di atas krem |
-| `--destructive` | `#A51D1D` | Error dan aksi berbahaya |
-| `--destructive-foreground` | `#FFF9F0` | Teks di atas merah |
-| `--border` / `--input` | `#141414` | Garis tebal |
-| `--ring` | `#14532D` | Cincin fokus |
+| `--background` | `#F5F8FC` | Latar biru sangat muda |
+| `--foreground` | `#14213D` | Teks biru gelap |
+| `--card` / `--surface` | `#FFFFFF` | Bidang isian dan permukaan |
+| `--primary` | `#0B5394` | Biru utama: blok identitas, tombol utama, fokus |
+| `--primary-foreground` | `#FFFFFF` | Teks di atas biru utama |
+| `--board` | `#0F2747` | Biru dongker untuk papan jadwal |
+| `--board-day` | `#8FD3FF` | Biru muda untuk nama hari pada papan jadwal |
+| Status Terdaftar | `#0B5394` | Biru utama dengan teks putih |
+| Status Selesai | `#52627A` | Abu kebiruan dengan teks putih |
+| Pesan Berhasil | `#E5F0FA` | Biru muda dengan teks biru dongker `#0F2747` |
+| `--secondary` / `--accent` / `--muted` | `#E6EEF8` | Permukaan sekunder & latar redup |
+| `--secondary-foreground` | `#14213D` | Teks di atas permukaan sekunder |
+| `--muted-foreground` | `#475569` | Teks sekunder |
+| `--destructive` | `#B91C1C` | Merah hanya untuk batal dan error |
+| `--destructive-foreground` | `#FFFFFF` | Teks di atas merah |
+| `--border` / `--input` | `#14213D` | Garis tebal |
+| `--ring` | `#0B5394` | Cincin fokus |
 
-Aturan: satu aksen utama hijau tua, kuning hanya untuk penanda penting (bukan latar
-luas), teks minimal 16px. Tidak ada gradien ungu, glassmorphism, atau bayangan.
+Aturan: seluruh palet berbasis biru dan abu-abu; tanpa warna hijau, krem, dan kuning.
+Merah hanya untuk batal dan error. Logo menggunakan bentuk tiket antrean biru
+`#0B5394` dengan tanda plus putih `#FFFFFF` di tengah, tanpa gradien atau bayangan.
 
 ## Tipografi
 

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const statusStyles: Record<AppointmentStatus, string> = {
   TERDAFTAR: "border-primary bg-primary text-primary-foreground",
-  SELESAI_DIPERIKSA: "border-foreground bg-secondary text-secondary-foreground",
+  SELESAI_DIPERIKSA: "border-[#52627A] bg-[#52627A] text-white",
   BATAL: "border-destructive bg-background text-destructive",
 };
 

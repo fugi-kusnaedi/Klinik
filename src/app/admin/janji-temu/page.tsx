@@ -111,7 +111,7 @@ export default async function AdminAppointmentsPage({
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-foreground pb-5">
+      <header className="flex flex-wrap items-end justify-between gap-4 pb-2">
         <div>
           <h1 className="font-display text-4xl font-bold uppercase sm:text-5xl">
             Kelola Janji Temu

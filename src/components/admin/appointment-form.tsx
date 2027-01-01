@@ -112,7 +112,7 @@ export function AppointmentForm({
         />
         <FieldError id="appointment-diagnosis-error" errors={errors.diagnosis} />
         <p id="appointment-diagnosis-help" className="text-base text-muted-foreground">
-          Catatan tersimpan bersama janji temu dan tampil pada karcis pasien.
+          Catatan atau alasan ini akan dibaca oleh pasien pada halaman Antrean Saya.
         </p>
       </div>
 
