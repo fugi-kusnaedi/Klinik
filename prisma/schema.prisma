@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  PASIEN
+}
+
+enum AppointmentStatus {
+  TERDAFTAR
+  SELESAI_DIPERIKSA
+  BATAL
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String        @db.VarChar(100)
+  email        String        @unique @db.VarChar(150)
+  passwordHash String        @db.VarChar(255)
+  role         Role          @default(PASIEN)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  appointments Appointment[] @relation("PatientAppointments")
+
+  @@map("users")
+}
+
+model Polyclinic {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(100)
+  description String?  @db.VarChar(255)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  doctors     Doctor[]
+
+  @@map("polyclinics")
+}
+
+model Doctor {
+  id             Int              @id @default(autoincrement())
+  name           String           @db.VarChar(100)
+  specialization String           @db.VarChar(100)
+  polyclinicId   Int
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  polyclinic     Polyclinic       @relation(fields: [polyclinicId], references: [id], onDelete: Restrict)
+  schedules      DoctorSchedule[]
+  appointments   Appointment[]
+
+  @@index([polyclinicId])
+  @@map("doctors")
+}
+
+model DoctorSchedule {
+  id          Int           @id @default(autoincrement())
+  doctorId    Int
+  dayOfWeek   Int
+  startTime   String        @db.VarChar(5)
+  endTime     String        @db.VarChar(5)
+  quota       Int
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  doctor      Doctor        @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+  appointments Appointment[]
+
+  @@unique([doctorId, dayOfWeek, startTime])
+  @@index([doctorId])
+  @@map("doctor_schedules")
+}
+
+model Appointment {
+  id              Int               @id @default(autoincrement())
+  patientId       Int
+  doctorId        Int
+  scheduleId      Int
+  appointmentDate DateTime          @db.Date
+  queueNumber     Int
+  status          AppointmentStatus @default(TERDAFTAR)
+  diagnosis       String?           @db.Text
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  patient         User              @relation("PatientAppointments", fields: [patientId], references: [id], onDelete: Restrict)
+  doctor          Doctor            @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+  schedule        DoctorSchedule    @relation(fields: [scheduleId], references: [id], onDelete: Restrict)
+
+  @@unique([doctorId, appointmentDate, queueNumber])
+  @@index([scheduleId, appointmentDate])
+  @@index([patientId, appointmentDate])
+  @@map("appointments")
+}
