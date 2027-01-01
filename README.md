@@ -11,7 +11,11 @@ Dibangun dengan Next.js App Router, TypeScript, Prisma, MySQL, NextAuth, Tailwin
 ## Kebutuhan
 
 - Node.js 20 atau lebih baru
-- MySQL (Laragon/XAMPP) atau server MySQL lain
+- MySQL (Laragon/XAMPP) atau server MySQL/MariaDB lain
+
+Koneksi Prisma memakai driver adapter `@prisma/adapter-mariadb` dengan
+`engineType = "client"` agar dapat berjalan stabil di MySQL/MariaDB tanpa
+bergantung pada binary query engine Prisma.
 
 ## Instalasi Lokal
 
